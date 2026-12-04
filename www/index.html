@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zerox Player</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff2d55;--bg:#0b0b0e;--cd:#16161b;--tx:#f3f3f5;--mu:#8c8c98;--bd:#26262e;--g:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#000));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=amoled]{--bg:#000;--cd:#0c0c0e;--bd:#1a1a1e}
+[data-theme=light]{--bg:#f4f4f7;--cd:#fff;--tx:#16161b;--mu:#6b6b78;--bd:#e3e3ea}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:560px;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+header svg{width:36px;height:36px}
+header b{font-size:19px;font-weight:800;letter-spacing:.3px}
+header span{color:var(--a)}
+main{flex:1;overflow-y:auto;padding:10px 18px 16px}
+.tab{display:none}.tab.on{display:block}
+nav{display:flex;background:var(--cd);border-top:1px solid var(--bd)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:9px 0 8px;font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button.on{color:var(--a)}nav svg{width:22px;height:22px}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--mu);font-weight:600}
+.disc{width:min(70vw,260px);aspect-ratio:1;margin:14px auto 18px;border-radius:50%;background:conic-gradient(from 0deg,#111,#2a2a2a,#111,#2a2a2a,#111);display:grid;place-items:center;box-shadow:0 14px 50px color-mix(in srgb,var(--a) 40%,transparent);animation:sp 8s linear infinite;animation-play-state:paused}
+.disc.p{animation-play-state:running}
+.disc i{width:38%;aspect-ratio:1;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.disc i svg{width:60%;height:60%;stroke:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ttl{text-align:center;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{text-align:center;color:var(--mu);font-size:12px;margin:2px 0 14px}
+input[type=range]{width:100%;accent-color:var(--a);direction:ltr;margin:0}
+.tm{display:flex;justify-content:space-between;direction:ltr;color:var(--mu);font-size:11px;margin-top:4px}
+.ct{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0}
+.ct button{background:none;border:0;color:var(--tx);cursor:pointer;padding:8px}
+.ct svg{width:26px;height:26px}.ct .on{color:var(--a)}
+.ct .pl{background:var(--g);color:#fff;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;padding:0;box-shadow:0 8px 24px color-mix(in srgb,var(--a) 50%,transparent)}
+.pl svg{width:28px;height:28px;fill:#fff;stroke:#fff}
+.vol{display:flex;align-items:center;gap:10px;color:var(--mu)}.vol svg{width:20px;height:20px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid var(--bd);cursor:pointer}
+.row:last-child{border:0}
+.row .ic{width:42px;height:42px;border-radius:12px;background:var(--g);display:grid;place-items:center;flex:none;color:#fff}
+.row .ic svg{width:20px;height:20px}
+.row .nm{flex:1;min-width:0}.row .nm b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{color:var(--mu);font-size:11px}
+.row.cur .nm b{color:var(--a)}
+.ib{background:none;border:0;color:var(--mu);padding:6px;cursor:pointer}.ib svg{width:20px;height:20px}.ib:hover{color:var(--a)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.btn.g{background:var(--bd);color:var(--tx)}.btn.d{background:#d92b2b}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;direction:ltr}
+.bar div{height:100%;background:var(--g);min-width:3px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw button.on{border-color:var(--tx)}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+.sl{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}.sl span{width:56px}.sl em{width:38px;font-style:normal;color:var(--mu);direction:ltr;font-size:12px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.bh h2{margin:0;font-size:16px}
+.emp{text-align:center;color:var(--mu);padding:30px 10px;font-size:13px}
+.md{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.md[hidden]{display:none}
+.sh{background:var(--cd);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:80%;overflow-y:auto}
+.sh h3{margin:0 0 12px}
+.sh input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin-bottom:12px}
+.ab{text-align:center}.ab svg{width:92px;height:92px}.ab h2{margin:10px 0 2px}.ab p{color:var(--mu);font-size:13px;line-height:1.9}
+.mini{display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--cd);border-top:1px solid var(--bd);cursor:pointer}
+.mini b{flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini[hidden]{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--a) 50%,#000)"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M16 38v-6a16 16 0 0 1 32 0v6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="11" y="36" width="10" height="15" rx="4.5" fill="#fff"/><rect x="43" y="36" width="10" height="15" rx="4.5" fill="#fff"/><path d="M27 26h10L27 39h10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="app">
+<header><svg><use href="#logo"/></svg><b>ZEROX <span>PLAYER</span></b></header>
+<main>
+<section class="tab on" id="t-play">
+<div class="disc" id="disc"><i><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg></i></div>
+<div class="ttl" id="ttl">آهنگی انتخاب نشده</div>
+<div class="sub" id="sub">از بخش «آهنگ‌ها» موزیک اضافه کن</div>
+<input type="range" id="seek" min="0" max="1000" value="0">
+<div class="tm"><span id="cu">۰:۰۰</span><span id="du">۰:۰۰</span></div>
+<div class="ct">
+<button id="shuf" title="پخش تصادفی"><svg class="i" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+<button id="prev"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor"><path d="M19 20 9 12l10-8zM5 19V5"/></svg></button>
+<button class="pl" id="pp"><svg viewBox="0 0 24 24" id="ppi"><path d="M6 4l14 8-14 8z"/></svg></button>
+<button id="next"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor"><path d="m5 4 10 8-10 8zM19 5v14"/></svg></button>
+<button id="rep" title="تکرار"><svg class="i" viewBox="0 0 24 24"><path d="m17 1 4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+</div>
+<div class="vol"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><input type="range" id="vol" min="0" max="100" value="80"></div>
+</section>
+
+<section class="tab" id="t-songs">
+<div class="bh"><h2>همه آهنگ‌ها</h2><button class="btn" id="addb">+ افزودن آهنگ</button></div>
+<input type="file" id="file" accept="audio/*" multiple hidden>
+<div class="card" id="slist" style="padding:4px 8px"></div>
+</section>
+
+<section class="tab" id="t-fold">
+<div id="fview"></div>
+</section>
+
+<section class="tab" id="t-set">
+<div class="card"><h3>تم</h3>
+<div class="seg"><button class="btn g" data-th="dark">دارک</button><button class="btn g" data-th="amoled">تک دارک</button><button class="btn g" data-th="light">روشن</button></div></div>
+<div class="card"><h3>رنگ اصلی (شخصی‌سازی)</h3><div class="sw" id="sw"></div></div>
+<div class="card"><h3>اکولایزر و بیس</h3>
+<div class="seg" id="pre" style="margin-bottom:6px"><button class="btn g" data-p="0,0">عادی</button><button class="btn g" data-p="10,0">بیس</button><button class="btn g" data-p="4,6">ووکال</button><button class="btn g" data-p="-3,8">تربل</button></div>
+<div class="sl"><span>بیس</span><input type="range" id="bass" min="-12" max="15" value="0"><em id="bv">0dB</em></div>
+<div class="sl"><span>تربل</span><input type="range" id="trb" min="-12" max="12" value="0"><em id="tv">0dB</em></div></div>
+<div class="card"><h3>حافظه</h3>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span id="su"></span><span>ظرفیت ۲۵۶ گیگابایت</span></div>
+<div class="bar"><div id="sb" style="width:0"></div></div>
+<p id="sd" style="color:var(--mu);font-size:12px;margin:8px 0 12px"></p>
+<button class="btn d" id="clr">پاک کردن همه آهنگ‌ها</button></div>
+</section>
+
+<section class="tab" id="t-about">
+<div class="card ab"><svg><use href="#logo"/></svg>
+<h2>Zerox Player</h2><div style="color:var(--a);font-size:12px">نسخه ۱.۰</div>
+<p>موزیک پلیری شیک و سبک برای پخش آهنگ‌های خودت؛ با پوشه‌بندی، مدیریت حافظه، اکولایزر و تنظیم بیس و تم‌های قابل شخصی‌سازی.</p>
+<div style="border-top:1px solid var(--bd);padding-top:12px;font-size:13px;color:var(--mu)">سازنده</div>
+<h2 style="margin:4px 0">iZerox</h2></div>
+</section>
+</main>
+<div class="mini" id="mini" hidden><b id="mt"></b><button class="ib" id="mpp"></button></div>
+<nav id="nav">
+<button class="on" data-t="play"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>پخش</button>
+<button data-t="songs"><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm12-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>آهنگ‌ها</button>
+<button data-t="fold"><svg class="i" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>پوشه‌ها</button>
+<button data-t="set"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
+<button data-t="about"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>درباره ما</button>
+</nav>
+</div>
+<div class="md" id="md" hidden><div class="sh" id="sh"></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAP=256*1024**3;
+const fmtS=b=>b>=1024**3?fa((b/1024**3).toFixed(2))+' گیگابایت':fa((b/1024**2).toFixed(1))+' مگابایت';
+const fmtT=t=>{t=isFinite(t)&&t>=0?t:0;return fa(Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'))};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IC={play:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>',pause:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',note:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>',del:'<svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',fold:'<svg class="i" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',add:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>'};
+
+/* storage */
+const dbp=new Promise(r=>{try{const q=indexedDB.open('zerox',1);q.onupgradeneeded=()=>q.result.createObjectStore('s',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function tx(m,f){const d=await dbp;if(!d)return;return new Promise(r=>{try{const t=d.transaction('s',m),q=f(t.objectStore('s'));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>r()}catch(e){r()}})}
+let songs=[],folders=ls.get('zp_f',[]),queue=[],cur=null,shuf=false,rep=false,openF=null;
+const urls={};
+const url=s=>urls[s.id]||(urls[s.id]=URL.createObjectURL(s.blob));
+const saveF=()=>ls.set('zp_f',folders);
+
+/* audio + eq */
+const au=new Audio();au.preload='metadata';au.volume=.8;
+let ctx,bq,tq,eqReady=false;
+function initEQ(){if(eqReady)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=ctx||new AC();const s=ctx.createMediaElementSource(au);bq=ctx.createBiquadFilter();bq.type='lowshelf';bq.frequency.value=140;tq=ctx.createBiquadFilter();tq.type='highshelf';tq.frequency.value=6000;s.connect(bq);bq.connect(tq);tq.connect(ctx.destination);eqReady=true;applyEQ()}catch(e){}}
+let eq=ls.get('zp_eq',{b:0,t:0});
+function applyEQ(){if(eqReady&&bq&&tq){bq.gain.value=eq.b;tq.gain.value=eq.t}$('#bass').value=eq.b;$('#trb').value=eq.t;$('#bv').textContent=fa(eq.b)+'dB';$('#tv').textContent=fa(eq.t)+'dB';ls.set('zp_eq',eq)}
+$('#bass').oninput=e=>{eq.b=+e.target.value;applyEQ()};
+$('#trb').oninput=e=>{eq.t=+e.target.value;applyEQ()};
+$$('#pre button').forEach(b=>b.onclick=()=>{const[x,y]=b.dataset.p.split(',').map(Number);eq={b:x,t:y};applyEQ()});
+
+/* playback */
+function play(id,list){const s=songs.find(x=>x.id===id);if(!s)return;queue=Array.isArray(list)&&list.length?list.slice():songs.map(x=>x.id);cur=id;initEQ();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});au.src=url(s);au.play().catch(()=>{});ui()}
+function step(d){if(!queue.length)return;let i=queue.indexOf(cur);if(i<0)i=0;if(shuf&&d>0)i=Math.floor(Math.random()*queue.length);else i=(i+d+queue.length)%queue.length;play(queue[i],queue)}
+function toggle(){if(cur==null){if(songs.length)play(songs[0].id);return}au.paused?au.play().catch(()=>{}):au.pause()}
+$('#pp').onclick=$('#mpp').onclick=e=>{e.stopPropagation();toggle()};
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>{if(au.currentTime>3)au.currentTime=0;else step(-1)};
+$('#shuf').onclick=()=>{shuf=!shuf;$('#shuf').classList.toggle('on',shuf)};
+$('#rep').onclick=()=>{rep=!rep;$('#rep').classList.toggle('on',rep)};
+$('#vol').oninput=e=>au.volume=e.target.value/100;
+$('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+au.onended=()=>{if(rep){au.currentTime=0;au.play().catch(()=>{})}else step(1)};
+au.ontimeupdate=()=>{$('#cu').textContent=fmtT(au.currentTime);$('#du').textContent=fmtT(au.duration);if(au.duration&&document.activeElement!==$('#seek'))$('#seek').value=au.currentTime/au.duration*1000};
+const syncP=()=>{const p=!au.paused;$('#ppi').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M6 4l14 8-14 8z"/>';$('#mpp').innerHTML=p?IC.pause:IC.play;$('#disc').classList.toggle('p',p)};
+au.onplay=au.onpause=syncP;
+function ui(){const s=songs.find(x=>x.id===cur);$('#ttl').textContent=s?s.name:'آهنگی انتخاب نشده';$('#sub').textContent=s?fmtS(s.size):'از بخش «آهنگ‌ها» موزیک اضافه کن';const activeTab=$('#nav button.on')?.dataset.t;const isPlay=activeTab==='play'||$('#t-play').classList.contains('on');$('#mini').hidden=!s||isPlay;$('#mt').textContent=s?s.name:'';syncP();renderAll()}
+
+/* modal */
+function modal(h){$('#sh').innerHTML=h;$('#md').hidden=false}
+const close=()=>{$('#md').hidden=true};
+$('#md').onclick=e=>{if(e.target.id==='md')close()};
+
+/* songs */
+function rowS(s,list,extra){return `<div class="row ${s.id===cur?'cur':''}" data-play="${s.id}" data-list="${esc(list)}"><div class="ic">${IC.note}</div><div class="nm"><b>${esc(s.name)}</b><small>${fmtS(s.size)}</small></div>${extra}</div>`}
+function renderSongs(){const el=$('#slist');el.innerHTML=songs.length?songs.map(s=>rowS(s,'all',`<button class="ib" data-addf="${s.id}" title="افزودن به پوشه">${IC.fold}</button><button class="ib" data-dels="${s.id}" title="حذف آهنگ">${IC.del}</button>`)).join(''):'<div class="emp">هنوز آهنگی اضافه نکردی.<br>روی «افزودن آهنگ» بزن.</div>'}
+$('#addb').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{for(const f of e.target.files){const s={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name.replace(/\.[^.]+$/,''),size:f.size,blob:f};songs.push(s);await tx('readwrite',st=>st.put(s))}e.target.value='';renderAll()};
+async function delSong(id){songs=songs.filter(s=>s.id!==id);queue=queue.filter(x=>x!==id);folders.forEach(f=>f.ids=f.ids.filter(x=>x!==id));saveF();await tx('readwrite',st=>st.delete(id));if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}if(cur===id){au.pause();au.removeAttribute('src');cur=null;$('#cu').textContent=fmtT(0);$('#du').textContent=fmtT(0);$('#seek').value=0}ui()}
+
+/* folders */
+function renderFolders(){const el=$('#fview');
+if(openF){const f=folders.find(x=>x.id===openF);if(!f){openF=null;return renderFolders()}
+const ss=f.ids.map(i=>songs.find(s=>s.id===i)).filter(Boolean);
+el.innerHTML=`<div class="bh"><button class="ib" data-back>→ بازگشت</button><h2>${esc(f.name)}</h2><button class="btn" data-pickf>+ آهنگ</button></div><div class="card" style="padding:4px 8px">${ss.length?ss.map(s=>rowS(s,'f:'+f.id,`<button class="ib" data-remf="${s.id}" title="حذف از پوشه">${IC.x}</button>`)).join(''):'<div class="emp">این پوشه خالیه</div>'}</div><div style="display:flex;gap:8px">${ss.length?'<button class="btn" data-playf>پخش پوشه</button>':''}<button class="btn d" data-delf>حذف پوشه</button></div>`}
+else el.innerHTML=`<div class="bh"><h2>پوشه‌ها</h2><button class="btn" data-newf>+ پوشه جدید</button></div><div class="card" style="padding:4px 8px">${folders.length?folders.map(f=>`<div class="row" data-openf="${f.id}"><div class="ic">${IC.fold}</div><div class="nm"><b>${esc(f.name)}</b><small>${fa(f.ids.length)} آهنگ</small></div></div>`).join(''):'<div class="emp">پوشه‌ای نداری. یکی بساز!</div>'}</div>`}
+
+/* storage */
+function renderStore(){const u=songs.reduce((a,s)=>a+s.size,0);const free=Math.max(0,CAP-u);$('#su').textContent='استفاده‌شده: '+fmtS(u);$('#sb').style.width=Math.min(100,Math.max(.5,u/CAP*100))+'%';$('#sd').textContent=fa(songs.length)+' آهنگ — فضای آزاد: '+fmtS(free)}
+function renderAll(){renderSongs();renderFolders();renderStore()}
+
+/* click delegation */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-play],[data-addf],[data-dels],[data-remf],[data-openf],[data-back],[data-newf],[data-pickf],[data-playf],[data-delf]');if(!t)return;const d=t.dataset;
+if(d.addf!==undefined){e.stopPropagation();if(!folders.length){modal('<h3>پوشه‌ای نیست</h3><p>اول از بخش پوشه‌ها یک پوشه بساز.</p><button class="btn g" id="no">باشه</button>');$('#no').onclick=close;return}
+modal('<h3>افزودن به پوشه</h3>'+folders.map(f=>`<div class="row" data-doadd="${f.id}|${d.addf}"><div class="ic">${IC.fold}</div><div class="nm"><b>${esc(f.name)}</b></div></div>`).join(''));return}
+if(d.dels!==undefined){e.stopPropagation();modal(`<h3>حذف آهنگ</h3><p>این آهنگ از حافظه پاک بشه؟</p><div style="display:flex;gap:8px"><button class="btn d" id="yes">حذف</button><button class="btn g" id="no">انصراف</button></div>`);$('#yes').onclick=()=>{close();delSong(d.dels)};$('#no').onclick=close;return}
+if(d.remf!==undefined){e.stopPropagation();const f=folders.find(x=>x.id===openF);if(!f)return;f.ids=f.ids.filter(x=>x!==d.remf);saveF();renderAll();return}
+if(d.play!==undefined){let l=null;if(d.list==='all')l=songs.map(s=>s.id);else if(d.list&&d.list.startsWith('f:')){const f=folders.find(x=>x.id===d.list.slice(2));l=f?f.ids.slice():null}play(d.play,l);return}
+if(d.openf!==undefined){openF=d.openf;renderFolders();return}
+if('back' in d){openF=null;renderFolders();return}
+if('newf' in d){modal('<h3>پوشه جدید</h3><input type="text" id="fn" placeholder="نام پوشه" maxlength="40"><button class="btn" id="ok">ساخت</button>');$('#ok').onclick=()=>{const n=$('#fn').value.trim();if(!n)return;folders.push({id:Date.now().toString(36),name:n,ids:[]});saveF();close();renderAll()};setTimeout(()=>$('#fn')?.focus(),50);return}
+if('pickf' in d){const f=folders.find(x=>x.id===openF);if(!f)return;if(!songs.length)return modal('<p>اول آهنگ اضافه کن.</p>');modal('<h3>انتخاب آهنگ‌ها</h3>'+songs.map(s=>`<label class="row"><input type="checkbox" value="${s.id}" ${f.ids.includes(s.id)?'checked':''}><div class="nm"><b>${esc(s.name)}</b></div></label>`).join('')+'<button class="btn" id="ok" style="margin-top:12px">ثبت</button>');$('#ok').onclick=()=>{f.ids=$$('#sh input:checked').map(i=>i.value);saveF();close();renderAll()};return}
+if('playf' in d){const f=folders.find(x=>x.id===openF);if(f&&f.ids.length)play(f.ids[0],f.ids.slice());return}
+if('delf' in d){modal('<h3>حذف پوشه</h3><p>پوشه حذف میشه (آهنگ‌ها پاک نمیشن).</p><div style="display:flex;gap:8px"><button class="btn d" id="yes">حذف</button><button class="btn g" id="no">انصراف</button></div>');$('#yes').onclick=()=>{folders=folders.filter(x=>x.id!==openF);openF=null;saveF();close();renderAll()};$('#no').onclick=close}
+});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-doadd]');if(!t)return;const[f,s]=t.dataset.doadd.split('|');const fo=folders.find(x=>x.id===f);if(fo&&!fo.ids.includes(s)){fo.ids.push(s);saveF()}close();renderAll()});
+$('#clr').onclick=()=>{modal('<h3>پاک کردن همه</h3><p>تمام آهنگ‌ها از حافظه حذف میشن. مطمئنی؟</p><div style="display:flex;gap:8px"><button class="btn d" id="yes">پاک کن</button><button class="btn g" id="no">انصراف</button></div>');$('#yes').onclick=async()=>{close();au.pause();au.removeAttribute('src');cur=null;queue=[];songs=[];folders.forEach(f=>f.ids=[]);saveF();await tx('readwrite',st=>st.clear());$('#cu').textContent=fmtT(0);$('#du').textContent=fmtT(0);$('#seek').value=0;ui()};$('#no').onclick=close};
+
+/* tabs */
+$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+b.dataset.t));$('#mini').hidden=cur==null||b.dataset.t==='play'});
+$('#mini').onclick=()=>$('#nav button[data-t="play"]')?.click();
+
+/* theme */
+const cols=['#ff2d55','#ff9500','#30d158','#0a84ff','#bf5af2','#00d4d4'];
+let pref=ls.get('zp_p',{th:'dark',a:cols[0]});
+function applyP(){document.documentElement.dataset.theme=pref.th;document.documentElement.style.setProperty('--a',pref.a);$$('[data-th]').forEach(b=>b.style.outline=b.dataset.th===pref.th?'2px solid var(--a)':'none');$$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===pref.a));ls.set('zp_p',pref)}
+$('#sw').innerHTML=cols.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join('');
+$$('#sw button').forEach(b=>b.onclick=()=>{pref.a=b.dataset.c;applyP()});
+$$('[data-th]').forEach(b=>b.onclick=()=>{pref.th=b.dataset.th;applyP()});
+
+/* init */
+(async()=>{applyP();applyEQ();syncP();songs=(await tx('readonly',s=>s.getAll()))||[];renderAll()})();
+</script>
+</body>
+</html>
